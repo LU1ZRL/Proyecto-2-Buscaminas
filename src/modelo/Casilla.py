@@ -3,22 +3,30 @@
 Da funciones para poner una mina, abrir una casilla, 
 poner una bandera y contar cuántas minas hay a su alrededor.
 """
+
+from enum import Enum
+
+class EstadoCasilla(Enum):
+    CUBIERTA = "cubierta"
+    DESCUBIERTA = "descubierta"
+    BANDERA = "bandera"
+
 class Casilla:
-    def __init__(self, x: int, y: int):
+    def __init__(self, fila, columna):
         """Deja la ficha en su estado inicial. Solo se ejecuta al crear una casilla.
         
         Argumentos:
-            x (int): Casilla en la columna x.
-            y (int): Casilla en la fila y.
+            fila (int): Casilla en la columna x.
+            columna (int): Casilla en la fila y.
+            self
 
         Returns:
             None
         """
-        self.x = x
-        self.y = y
+        self.fila = fila
+        self.columna = columna
         self.es_mina = False
-        self.abierta = False
-        self.bandera = False
+        self.estado = EstadoCasilla.CUBIERTA
         self.minas_vecinas = 0
 
     def poner_mina(self):
@@ -32,7 +40,7 @@ class Casilla:
         """
         self.es_mina = True
 
-    def abrir(self):
+    def descubrir(self):
         """Revela la casilla.
 
         Argumentos:
@@ -42,9 +50,9 @@ class Casilla:
             True: Si realmente se abrió.
             False: Si no pudo (ya sea porque ya estaba abierta o tiene bandera)
         """
-        if self.abierta or self.bandera:
+        if self.estado != EstadoCasilla.CUBIERTA:
             return False
-        self.abierta=True
+        self.estado = EstadoCasilla.DESCUBIERTA
         return True
 
     def alternar_bandera(self):
@@ -56,10 +64,12 @@ class Casilla:
         Returns:
             True/False
         """
-        if self.abierta:
-            return self.bandera
-        self.bandera = not self.bandera
-        return self.bandera
+        if self.estado == EstadoCasilla.CUBIERTA:
+            self.estado = EstadoCasilla.BANDERA
+            return True
+        if self.estado == EstadoCasilla.BANDERA:
+            self.estado = EstadoCasilla.CUBIERTA
+        return False
 
     def __repr__(self):
         """Define cómo se "imprime" una casilla.
@@ -70,5 +80,5 @@ class Casilla:
         Returns:
             str
         """
-        return f"Casilla({self.x}, {self.y})"
+        return f"Casilla({self.fila}, {self.columna})"
         
