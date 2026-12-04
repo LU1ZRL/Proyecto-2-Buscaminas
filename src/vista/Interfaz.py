@@ -6,10 +6,10 @@ class Interfaz:
 
     def __init__(self, ventana):
 
-        # Guardar la ventana principal
+        # Ventana principal
         self.ventana = ventana
 
-        # Crear el espacio principal
+        # Espacio principal
         self.marco = tk.Frame(
             self.ventana,
             bg=Estilos.FONDO
@@ -22,7 +22,7 @@ class Interfaz:
             pady=20
         )
 
-        # Crear el título
+        # Título Buscaminas
         self.titulo = tk.Label(
             self.marco,
             text="BUSCAMINAS",
@@ -33,7 +33,7 @@ class Interfaz:
 
         self.titulo.pack(pady=15)
 
-        # Crear información del juego
+        # Información del juego
         self.info = tk.Label(
             self.marco,
             text="Minas: 10     Tiempo: 00:00",
@@ -44,10 +44,10 @@ class Interfaz:
 
         self.info.pack(pady=10)
 
-        # Crear botones de dificultad
+        # Botones de dificultad
         self.crear_botones()
 
-        # Crear tablero de prueba
+        # Tablero de prueba
         self.crear_tablero()
 
     def crear_botones(self):
@@ -98,7 +98,7 @@ class Interfaz:
 
         self.marco_tablero.pack(pady=15)
 
-        # Crear una cuadrícula de 9 filas y 9 columnas
+        # Cuadrícula de 9 x 9
         for fila in range(9):
 
             for columna in range(9):
