@@ -1,24 +1,41 @@
-"""Módulo que inicializa y da atributos a cada casilla.
+"""Casilla y sus estados.
 
-Da funciones para poner una mina, abrir una casilla, 
-poner una bandera y contar cuántas minas hay a su alrededor.
+Este módulo contiene el enum EstadoCasilla y la clase Casilla.
 """
 
 from enum import Enum
 
 class EstadoCasilla(Enum):
+    """Estados posibles de una casilla.
+
+    Miembros:
+        CUBIERTA: todavía no se ha descubierto.
+        DESCUBIERTA: ya se descubrió (muestra un número o está vacía).
+        BANDERA: se marcó como posible mina.
+    """
     CUBIERTA = "cubierta"
     DESCUBIERTA = "descubierta"
     BANDERA = "bandera"
 
 class Casilla:
+    """Una casilla del tablero.
+
+    Guarda su posición, si tiene mina, su estado y cuántas minas tiene 
+    alrededor.
+
+    Atributos:
+        fila (int): número de fila (comienza en 0).
+        columna (int): número de columna (comienza en 0).
+        es_mina (bool): True si la casilla esconde una mina.
+        estado (EstadoCasilla): cubierta, descubierta o con bandera.
+        minas_vecinas (int): cuántas de sus casillas vecinas tienen mina (0 a 8).
+    """
     def __init__(self, fila, columna):
-        """Deja la ficha en su estado inicial. Solo se ejecuta al crear una casilla.
+        """Crea una casilla cubierta, sin mina y con 0 minas vecinas.
         
         Argumentos:
-            fila (int): Casilla en la columna x.
-            columna (int): Casilla en la fila y.
-            self
+            fila (int): número de fila de la casilla.
+            columna (int): número de columna de la casilla.
 
         Returns:
             None
@@ -29,26 +46,45 @@ class Casilla:
         self.estado = EstadoCasilla.CUBIERTA
         self.minas_vecinas = 0
 
+    @property
+    def descubierta(self):
+        """Indica si la casilla ya fue descubierta.
+
+        Returns:
+            bool:True si el estado es DESCUBIERTA.
+        """
+        return self.estado == EstadoCasilla.DESCUBIERTA
+
+    @property
+    def con_bandera(self):
+        """Indica si la casilla tiene una bandera puesta.
+
+        Returns:
+            bool: True si el estado es BANDERA.
+        """
+        return self.estado == EstadoCasilla.BANDERA
+
     def poner_mina(self):
-        """Esconde una mina en esa casilla.
-        
-        Argumentos: 
-            self
+        """Marca esta casilla como  mina.
 
         Returns:
             None
         """
         self.es_mina = True
 
-    def descubrir(self):
-        """Revela la casilla.
-
-        Argumentos:
-            self
+    def quitar_mina(self):
+        """Quita la mina de esta casilla. (Por si hay una mina en el primer click).
 
         Returns:
-            True: Si realmente se abrió.
-            False: Si no pudo (ya sea porque ya estaba abierta o tiene bandera)
+            None
+        """
+
+    def descubrir(self):
+        """Revela la casilla, sólo si está cubierta.
+
+        Returns:
+            bool: True si la casilla cambió de estado; 
+                False: si no pudo descubrirse (ya sea porque ya estaba abierta o tiene bandera)
         """
         if self.estado != EstadoCasilla.CUBIERTA:
             return False
@@ -58,8 +94,7 @@ class Casilla:
     def alternar_bandera(self):
         """Si no hay bandera la pone, y viceversa.
 
-        Argumentos:
-            self
+        Una casilla descubierta no admite bandera.
 
         Returns:
             True/False
@@ -74,11 +109,8 @@ class Casilla:
     def __repr__(self):
         """Define cómo se "imprime" una casilla.
 
-        Argumentos:
-            self
-
         Returns:
-            str
+            str: la posición de la casilla, p.e. "Casilla(0,1)".
         """
         return f"Casilla({self.fila}, {self.columna})"
         
