@@ -1,6 +1,3 @@
-
-# Ventana.py
-
 import tkinter as tk
 from . import Estilos
 
