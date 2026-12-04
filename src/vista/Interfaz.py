@@ -119,3 +119,8 @@ class Interfaz:
                     padx=2,
                     pady=2
                 )
+
+    def actualizar_info(self, minas, tiempo):
+        self.info.config(
+            text=f"Minas: {minas}     Tiempo: {tiempo}"
+        )
