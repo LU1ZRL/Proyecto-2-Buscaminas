@@ -65,6 +65,8 @@ class Interfaz:
             bg=Estilos.BOTON,
             fg="white",
             font=Estilos.NORMAL
+            relief="flat",
+            bd=0
         )
 
         facil.pack(side="left", padx=5)
@@ -75,6 +77,8 @@ class Interfaz:
             bg=Estilos.BOTON,
             fg="white",
             font=Estilos.NORMAL
+            relief="flat",
+            bd=0
         )
 
         medio.pack(side="left", padx=5)
