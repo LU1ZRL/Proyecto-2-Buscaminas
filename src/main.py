@@ -22,7 +22,7 @@ def main():
     controlador = Controlador(juego, raiz.after, raiz.after_cancel)
 
     controlador.suscribir(interfaz.al_evento)  # la vista recibe los eventos
-    interfaz.conectar(controlador)             # y manda los cliPunto de entrada del Buscaminas.cs al controlador
+    interfaz.conectar(controlador)             # y manda los clics al controlador
 
     controlador.iniciar()
     ventana.iniciar()
