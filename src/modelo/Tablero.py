@@ -5,7 +5,6 @@ Constantes:
     para recorrer las casillas vecinas.
 """
 
-import random
 from .Casilla import Casilla
 from .Minas import MinasAleatorias
 
@@ -20,7 +19,7 @@ class Tablero:
     """Cuadrícula rectangular de filas x columnas.
 
     Al crearse, reparte las minas usando una estrategia y calcula el número de minas vecinas de cada casilla.
-    
+
     Atributos:
         filas (int): número de filas.
         columnas (int): número de columnas.
@@ -36,10 +35,10 @@ class Tablero:
             minas (int): cantidad de minas (de 0 a 'casillas'-1).
             estrategia (EstrategiaMinas | None): estrategia a usar;
               si es None, se usa MinasAleatorias.
-        
-        Returns: 
+
+        Returns:
             None
-        
+
         Raises:
             ValueError: si las dimensiones o la cantidad de minas son inválidos.
         """
@@ -50,12 +49,12 @@ class Tablero:
         self.filas = filas
         self.columnas = columnas
         self.cantidad_minas = minas
-        self.estrategia = estrategia or MinasAleatorias()
+        self.estrategia = estrategia if estrategia is not None else MinasAleatorias()
         self.casillas = {}
         for x in range(filas):
             for y in range(columnas):
                 self.casillas[(x, y)] = Casilla(x, y)
-        
+
         self._colocar_minas()
 
     @property
@@ -69,7 +68,7 @@ class Tablero:
 
     def todas(self):
         """Todas las casillas del tablero.
-        
+
         Return:
             list[Casilla]: una lista nueva con todas las casillas.
         """
@@ -107,12 +106,12 @@ class Tablero:
 
     def contar_minas_vecinas(self, fila, columna):
         """Cuenta cuántas minas vecinas tienen mina.
-        
+
         Argumentos:
             fila (int): número de fila.
             columna (int): número de columna.
 
-        Returns: 
+        Returns:
             int: cantidad de vecinas con mina (de 0 a 8).
         """
         total = 0
@@ -122,7 +121,7 @@ class Tablero:
         return total
 
     def _colocar_minas(self):
-        """Pide a la estrategia que coloque las minas y, después, 
+        """Pide a la estrategia que coloque las minas y, después,
         calcula el número de cada casilla.
 
         Returns:
@@ -141,27 +140,7 @@ class Tablero:
         for c in self.todas():
             c.minas_vecinas = self.contar_minas_vecinas(c.fila, c.columna)
 
-    def proteger(self, fila, columna):
-        """Si en esa casilla hay una mina, la mueve a otra casilla libre.
 
-        Se usa en el primer clic por si el jugador elige una casilla con mina y
-          no pierda de inmediato.
-
-        Argumentos:
-            fila (int): número de fila de la casilla a proteger.
-            columna (int): número de la casilla a proteger.
-        
-        Returns:
-            None
-        """
-        casilla = self.obtener(fila, columna)
-        if casilla is None or not casilla.es.mina:
-            return #no hay mina que mover
-        libres = [c for c in self.todas() if not c.es_mina]
-        destino = random.choice(libres)
-        casilla.quitar_mina()
-        destino.poner_mina()
-        self._calcular_numeros()
 
     def descubrir_en_bloque (self, fila, columna):
         """Descubre una casilla y, si queda vacía, expande a sus vecinas.
@@ -192,7 +171,7 @@ class Tablero:
 
     def casillas_con_mina (self):
         """Devuelve todas las casillas que tienen mina (para mostrarlas al perder).
-        
+
         Returns:
             list[Casilla]: las casillas con mina.
         """
@@ -202,7 +181,7 @@ class Tablero:
         """Cuenta cuántas casillas sin minas quedan por descubrir.
 
         Cuando llega a 0, el jugador ganó. Las banderas no afectan el resultado.
-        
+
         Returns:
             int: cantidad de casillas seguras aún por descubrir.
         """
@@ -212,9 +191,9 @@ class Tablero:
                 total += 1
 
         return total
-    
 
 
-    
 
-    
+
+
+

@@ -25,10 +25,11 @@ class Nivel:
     columnas: int
     minas: int
 
-#Los tres niveles establecidos
-FACIL = Nivel("Fácil", 9, 9, 10)
-MEDIO = Nivel ("Medio", 16, 40)
-DIFICIL = Nivel ("Dificil", 16, 30, 99)
 
-#Lista que se usará para mostrar los niveles en el menú
+# Los tres niveles establecidos
+FACIL = Nivel("Fácil", 9, 9, 10)
+MEDIO = Nivel("Medio", 16, 16, 40)
+DIFICIL = Nivel("Difícil", 16, 30, 99)
+
+# Lista que se usará para mostrar los niveles en el menú
 NIVELES = [FACIL, MEDIO, DIFICIL]

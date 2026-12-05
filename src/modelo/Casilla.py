@@ -73,11 +73,12 @@ class Casilla:
         self.es_mina = True
 
     def quitar_mina(self):
-        """Quita la mina de esta casilla. (Por si hay una mina en el primer click).
+        """Quita la mina de esta casilla.
 
         Returns:
             None
         """
+        self.es_mina = False
 
     def descubrir(self):
         """Revela la casilla, sólo si está cubierta.
@@ -102,8 +103,11 @@ class Casilla:
         if self.estado == EstadoCasilla.CUBIERTA:
             self.estado = EstadoCasilla.BANDERA
             return True
+
         if self.estado == EstadoCasilla.BANDERA:
             self.estado = EstadoCasilla.CUBIERTA
+            return True
+
         return False
 
     def __repr__(self):
