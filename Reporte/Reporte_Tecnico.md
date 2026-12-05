@@ -1,4 +1,5 @@
 **1. DEFINICIÓN DEL PROBLEMA**
+
 Desarrollar una versión del juego "Buscaminas" donde el jugador debe descubrir las casillas seguras y evitar las que contienen minas, 
 distribuidas aleatoriamente en un tablero. Cada casilla puede estar cubierta, descubierta o marcada con bandera, al descubrir una 
 casilla sin mina se muestra un número con las minas vecinas y si descubre una mina pierde la partida. La cantidad de filas, columnas 
@@ -9,3 +10,5 @@ partida (casillas descubiertas, banderas, números y tiempo transcurrido), ident
 interacciones al finalizar. Para esto la interfaz recibe las acciones y representa los resultados y el motor administra las reglas y 
 el estado de la partida.
  
+**2. ARSENAL**
+
