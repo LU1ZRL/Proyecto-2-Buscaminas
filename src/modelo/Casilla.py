@@ -72,13 +72,6 @@ class Casilla:
         """
         self.es_mina = True
 
-    def quitar_mina(self):
-        """Quita la mina de esta casilla. (Por si hay una mina en el primer click).
-
-        Returns:
-            None
-        """
-
     def descubrir(self):
         """Revela la casilla, sólo si está cubierta.
 

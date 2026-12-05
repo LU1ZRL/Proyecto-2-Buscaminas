@@ -141,28 +141,6 @@ class Tablero:
         for c in self.todas():
             c.minas_vecinas = self.contar_minas_vecinas(c.fila, c.columna)
 
-    def proteger(self, fila, columna):
-        """Si en esa casilla hay una mina, la mueve a otra casilla libre.
-
-        Se usa en el primer clic por si el jugador elige una casilla con mina y
-          no pierda de inmediato.
-
-        Argumentos:
-            fila (int): número de fila de la casilla a proteger.
-            columna (int): número de la casilla a proteger.
-        
-        Returns:
-            None
-        """
-        casilla = self.obtener(fila, columna)
-        if casilla is None or not casilla.es.mina:
-            return #no hay mina que mover
-        libres = [c for c in self.todas() if not c.es_mina]
-        destino = random.choice(libres)
-        casilla.quitar_mina()
-        destino.poner_mina()
-        self._calcular_numeros()
-
     def descubrir_en_bloque (self, fila, columna):
         """Descubre una casilla y, si queda vacía, expande a sus vecinas.
 
