@@ -30,4 +30,33 @@ time (time.monotonic): porque utiliza un reloj monotónico que nunca retrocede n
 
 unittest: porque permite validar toda la lógica del modelo de forma aislada respecto a la interfaz gráfica.
 
+**3. ANALISIS DEL PROBLEMA**
+
+El Buscaminas parece simple, pero exige convertir sus reglas en un modelo determinista, sin estados inconsistentes y separado de lo visual.
+
+-Supuestos de diseño
+
+El tablero usa coordenadas desde (0,0) en la esquina superior izquierda. Las casillas se guardan en un diccionario en vez de una matriz, lo que permite búsquedas rápidas y devolver None sin errores cuando una coordenada queda fuera de rango. La configuración no cambia durante la partida: debe haber al menos una casilla y menos minas que casillas, para que siempre se pueda ganar. El cronómetro arranca con el primer descubrimiento válido, no al abrir la ventana ni al poner banderas. Se gana solo al descubrir todas las casillas seguras, las banderas no bastan y el contador puede quedar negativo. Al terminar la partida, las acciones se ignoran hasta reiniciar.
+
+-Casos límite
+
+En bordes y esquinas, la expansión solo considera vecinos existentes y usa una pila en lugar de recursión para evitar desbordamientos en tableros grandes. La expansión respeta las banderas y no revela casillas marcadas. Las minas se ignoran durante la expansión;, la derrota se maneja aparte, al descubrir una mina directamente. La clase Casilla controla las transiciones válidas y rechaza las inválidas. Las dimensiones y cantidades de minas se validan con ValueError. Si se pierde en el primer "clic", el cronómetro se detiene de inmediato y queda fijo.
+
+-Requisitos funcionales
+
+El sistema debe ofrecer tres niveles fijos (Fácil 9×9 con 10 minas, Medio 16×16 con 40, Difícil 16×30 con 99) y permitir niveles personalizados. Las minas se colocan con una estrategia intercambiable, aleatoria o fija. Cada casilla calcula cuántas minas tiene alrededor. Al descubrir: si hay mina se pierde y se revelan las demás; si el número es mayor que 0 se muestra solo esa casilla; si es 0 se expande a las vecinas seguras. El clic derecho alterna banderas sin permitir descubrimientos accidentales. La victoria se detecta sola al no quedar casillas seguras sin descubrir. El cronómetro mide desde el primer descubrimiento hasta ganar, perder o reiniciar. Se puede reiniciar o cambiar de dificultad en cualquier momento, y la interfaz recibe eventos tipados ante cada cambio.
+
+-Requisitos no funcionales
+
+El dominio no debe depender de tkinter y se comunica con la vista mediante Observer. La creación de tableros y minas usa Factory y Strategy para facilitar la extensión. El núcleo debe ser totalmente testeable y determinista con inyección de dependencias. La expansión es iterativa y el reloj se actualiza de forma asíncrona sin bloquear la interfaz. Todo el código público debe tener docstrings y seguir las convenciones de Python. Los estilos se centralizan en Estilos.py y la ventana mantiene dimensiones fijas.
+
+**4. PATRONES DE DISEÑO**
+
+Se usaron tres patrones (además de MVC) para resolver acoplamiento, extensibilidad y testabilidad sin complicar el código:
+
+Strategy: El juego coloca minas al azar, pero en pruebas eso impide predecir resultados. Con condicionales o subclases se violaría el principio Abierto/Cerrado y se mezclaría código de pruebas con el modelo. Strategy inyecta el algoritmo desde fuera: en Minas.py está la interfaz EstrategiaMinas con colocar(), y las implementaciones MinasAleatorias (con random.sample) y MinasFijas (coordenadas exactas para pruebas). Tablero y Juego reciben la estrategia y delegan en ella; las pruebas usan MinasFijas para ser deterministas.
+
+Observer: Un clic puede abrir casillas en cadena, actualizar el contador, mover el reloj o terminar la partida. El controlador debía notificar todo esto sin acoplarse a tkinter. Llamar directo a la interfaz ataría el controlador a una sola vista, y el polling gastaría recursos. Observer da comunicación reactiva con eventos inmutables: en Observer.py se define Observable y los eventos con @dataclass(frozen=True) (PartidaNueva, CasillaCambiada, InfoActualizada, PartidaGanada, PartidaPerdida). Controlador hereda de Observable y notifica; main.py conecta con controlador.suscribir(interfaz.al_evento).
+
+Factory: Crear un tablero exige coordinar filas, columnas, minas y estrategia desde Nivel. En vez de repetir Tablero(...) o montar un Abstract Factory innecesario, en TableroFactory.py el método TableroFactory.crear(nivel, estrategia=None) centraliza la creación y deja listo el punto de extensión para futuras variantes.
 
