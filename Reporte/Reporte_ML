@@ -1,1 +1,189 @@
 
+# Reporte de uso de IA
+
+## 1. Observer
+
+**Prompt:**
+
+¿Cómo puedo implementar el patrón Observer en mi proyecto de Buscaminas para que la vista reciba notificaciones cuando cambie el estado del juego?
+
+**Por qué usé la herramienta:**
+
+Para entender cómo notificar a la vista sobre los cambios del juego sin conectar directamente el modelo con ella.
+
+**Qué acepté:**
+
+La estructura de suscriptores y eventos, incluyendo los métodos para suscribirse, cancelar suscripciones y notificar cambios.
+
+**Qué corregí o descarté:**
+
+Adapté los nombres de los eventos y métodos a la estructura que ya tenía el proyecto.
+
+## 2. Controlador y temporizador
+
+**Prompt:**
+
+¿Cómo puedo implementar un controlador que conecte el modelo con la vista y administre el temporizador del Buscaminas?
+
+**Por qué usé la herramienta:**
+
+Para organizar la comunicación entre los componentes y mantener separada la lógica del juego de la interfaz.
+
+**Qué acepté:**
+
+La propuesta de pasar las funciones del temporizador como dependencias:
+
+```python
+def __init__(self, juego, after, after_cancel):
+    self.juego = juego
+    self.after = after
+    self.after_cancel = after_cancel
+```
+
+**Qué corregí o descarté:**
+
+Ajusté los nombres y métodos a las clases que ya estaban implementadas.
+
+## 3. Casos de error
+
+**Prompt:**
+
+Estoy teniendo problemas al integrar la interfaz gráfica con el resto del proyecto. ¿Cómo puedo comprobar que la implementación respeta la estructura que ya teníamos?
+
+**Por qué usé la herramienta:**
+
+Para encontrar posibles errores de integración sin alterar innecesariamente el trabajo de mis compañeros.
+
+**Qué acepté:**
+
+Las recomendaciones para comprobar la compatibilidad entre clases y realizar pruebas.
+
+**Qué corregí o descarté:**
+
+Descarté una propuesta que implicaba modificar demasiado la implementación original de la vista.
+
+## 4. Inicialización e integración en main.py
+
+**Prompt:**
+
+¿Cómo puedo conectar el modelo, la vista y el controlador desde main.py, manteniendo separadas sus responsabilidades?
+
+**Por qué usé la herramienta:**
+
+Para definir cómo inicializar y conectar todos los componentes al ejecutar el programa.
+
+**Qué acepté:**
+
+La organización de la inicialización y la conexión de los componentes:
+
+```python
+ventana = Ventana()
+raiz = ventana.ventana
+
+interfaz = Interfaz(raiz)
+juego = Juego(FACIL)
+controlador = Controlador(juego, raiz.after, raiz.after_cancel)
+
+controlador.suscribir(interfaz.al_evento)
+interfaz.conectar(controlador)
+
+controlador.iniciar()
+ventana.iniciar()
+```
+
+**Qué corregí o descarté:**
+
+Mantuve `after` y `after_cancel` como dependencias recibidas desde `main.py`, para evitar que el controlador dependiera directamente de Tkinter.
+
+## 5. Prueba de la vista
+
+**Prompt:**
+
+Hola, estoy haciendo un proyecto de Buscaminas con mi equipo y me tocó la parte de la Vista, o sea, todo lo visual del juego. No sé cómo comprobar si mi parte del código está funcionando. ¿Me podrías ayudar a compilar solo mi parte del programa en Visual Studio Code?
+
+**Por qué usé la herramienta:**
+
+Para poder probar mi parte del proyecto por separado, sin depender de que mis compañeros terminaran las suyas.
+
+**Qué acepté tal cual:**
+
+La explicación para crear un archivo de prueba y ejecutar la ventana desde la terminal de VS Code.
+
+**Qué corregí o descarté (y por qué):**
+
+Adapté el ejemplo a las carpetas de mi proyecto para ejecutar únicamente la Vista.
+
+**Errores de la IA (si hubo):**
+
+Inicialmente hablamos de compilar, pero después aclaramos que, al tratarse de Python, lo correcto era ejecutar el programa para comprobar su funcionamiento.
+
+## 6. Limpieza del repositorio y .gitignore
+
+**Prompt:**
+
+```bash
+panzerv@TRON:~/S3/Modelado/Proyecto-2-Buscaminas $ find . -type d -name "__pycache__" -prune -exec rm -rf {} +
+panzerv@TRON:~/S3/Modelado/Proyecto-2-Buscaminas $ cat .gitignore
+cat: .gitignore: No such file or directory
+panzerv@TRON:~/S3/Modelado/Proyecto-2-Buscaminas $ git status --short
+ M src/modelo/Casilla.py
+ M src/modelo/Cronometro.py
+ M src/modelo/Juego.py
+ M src/modelo/Minas.py
+ M src/modelo/Nivel.py
+ M src/modelo/Tablero.py
+ D src/modelo/__pycache__/Casilla.cpython-312.pyc
+ D src/modelo/__pycache__/Minas.cpython-312.pyc
+ D src/modelo/__pycache__/Tablero.cpython-312.pyc
+ D tests/__pycache__/__init__.cpython-312.pyc
+ D tests/__pycache__/test_casillas.cpython-312.pyc
+ D tests/__pycache__/test_juego.cpython-312.pyc
+ D tests/__pycache__/test_tablero.cpython-312.pyc
+ M tests/test_casillas.py
+ M tests/test_juego.py
+ M tests/test_tablero.py
+```
+
+**Por qué usé la herramienta:**
+
+Para entender por qué Git mostraba archivos eliminados después de limpiar las cachés y cómo evitar que esos archivos temporales se agregaran nuevamente.
+
+**Qué acepté:**
+
+La explicación de que los archivos `.pyc` ya estaban registrados en Git y la recomendación de crear un `.gitignore`.
+
+**Qué corregí o descarté:**
+
+Creé el `.gitignore` en la raíz del proyecto, con reglas para ignorar cachés de Python, entornos virtuales y archivos temporales de herramientas y distribución.
+
+**Código proporcionado:**
+
+```bash
+cat > .gitignore <<'EOF'
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Entornos virtuales
+.venv/
+venv/
+env/
+
+# Herramientas y pruebas
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Distribución
+build/
+dist/
+*.egg-info/
+
+# Archivos del sistema
+.DS_Store
+Thumbs.db
+EOF
+```

@@ -24,3 +24,18 @@ TAMANO_CASILLA = 40
 TITULO = ("Arial", 24, "bold")
 NORMAL = ("Arial", 14)
 FUENTE_CASILLA = ("Arial", 12, "bold")
+
+ANCHO_MAXIMO_TABLERO = 880
+ALTO_MAXIMO_TABLERO = 420
+
+# Color del número según cuántas minas hay alrededor
+COLORES_NUMEROS = {
+    1: "#5B6FD6",
+    2: "#3E9B6B",
+    3: "#D1495B",
+    4: "#6A3FA0",
+    5: "#B5651D",
+    6: "#2A9D9D",
+    7: "#444444",
+    8: "#888888",
+}
