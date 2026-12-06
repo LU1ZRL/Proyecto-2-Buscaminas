@@ -3,11 +3,12 @@
 
 from enum import Enum
 
-from .Tablero import Tablero
+
 from .Cronometro import Cronometro
 from .Casilla import EstadoCasilla
 from .Nivel import FACIL
 from .Minas import MinasAleatorias
+from src.patrones.TableroFactory import TableroFactory
 
 
 class EstadoJuego(Enum):
@@ -38,12 +39,7 @@ class Juego:
         )
 
         self.estado = EstadoJuego.EN_CURSO
-        self.tablero = Tablero(
-            nivel.filas,
-            nivel.columnas,
-            nivel.minas,
-            self.estrategia
-        )
+        self.tablero = TableroFactory.crear(nivel, self.estrategia)
 
     @property
     def terminado(self):
@@ -152,9 +148,4 @@ class Juego:
         self.cronometro.reiniciar()
         self.estado = EstadoJuego.EN_CURSO
 
-        self.tablero = Tablero(
-            self.nivel.filas,
-            self.nivel.columnas,
-            self.nivel.minas,
-            self.estrategia
-        )
+        self.tablero = TableroFactory.crear(self.nivel, self.estrategia)
